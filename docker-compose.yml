@@ -1,0 +1,20 @@
+services:
+  streamlit-langchain-hub:
+    image: streamlit-langchain-hub:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - SERPAPI_API_KEY=${SERPAPI_API_KEY:-}
+    command: >-
+      streamlit run unified_agent/multi_agent_app.py
+      --server.port 8051
+      --server.address 0.0.0.0
+    volumes:
+      - ./streamlit_agent:/app/streamlit_agent
+      - ./unified_agent:/app/unified_agent
+    ports:
+      - "8051:8051"

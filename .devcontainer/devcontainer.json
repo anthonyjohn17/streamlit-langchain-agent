@@ -1,0 +1,35 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
+// https://github.com/microsoft/vscode-dev-containers/tree/v0.209.6/containers/python-3
+{
+    "image": "mcr.microsoft.com/devcontainers/python:3.11-bullseye",
+    "customizations": {
+        "codespaces": {
+          "openFiles": [
+            "README.md",
+            "unified_agent/multi_agent_app.py"
+          ]
+        },
+        "vscode": {
+          "settings": {},
+          "extensions": [
+            "ms-python.python",
+            "ms-python.vscode-pylance"
+          ]
+        }
+      },
+    "forwardPorts": [
+        8501
+    ],
+    "postCreateCommand": "pip3 install poetry==1.4.2 && poetry config virtualenvs.in-project true && poetry install && poetry run pre-commit install",
+    "postAttachCommand": {
+        "server": "poetry run streamlit run unified_agent/multi_agent_app.py --server.port 8501 --server.enableCORS false --server.enableXsrfProtection false"
+    },
+    "portsAttributes": {
+        "8501": {
+            "label": "Streamlit",
+            "onAutoForward": "openPreview"
+        }
+    },
+    "remoteUser": "vscode",
+    "features": {}
+}
